@@ -52,6 +52,9 @@ What the branch changed to get there:
   (`physicalGeometry` is gone from `FlutterView`) and moved to 5.9.3.
 - `shared_preferences` moved from 2.1.0 to 2.5.x because `shared_preferences_android` 2.1.2 declares no Android
   namespace, which AGP 9 rejects, so the APK step failed with "Namespace not specified".
+- `win32` is pinned to 5.15.0 in `dependency_overrides`: the 3.1.4 that `path_provider_windows` and
+  `shared_preferences_windows` pull in uses `UnmodifiableUint8ListView`, which this Dart SDK removed, and the
+  Android build compiles the Dart code, so it failed on a Windows-only package.
 - Android was on the 2022 Gradle setup, which current Flutter refuses to build, so the APK step would have
   failed. Moved to Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20 with the same applicationId and namespace.
 - MIT LICENSE, the CI workflow and a `.gitignore` (the repo had none).
