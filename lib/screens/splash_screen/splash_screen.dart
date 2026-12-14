@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sibha_app/layout/layout.dart';
 import 'package:sibha_app/shared/components/components.dart';
@@ -13,8 +13,12 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  Timer? _timer;
+
   goToLayout() {
-    Timer(const Duration(seconds: 3), () {
+    // Kept so dispose can cancel it: a pending timer firing after the screen is
+    // gone would push a route on a dead context.
+    _timer = Timer(const Duration(seconds: 3), () {
       Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => const Layout()),
@@ -28,6 +32,12 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     goToLayout();
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
