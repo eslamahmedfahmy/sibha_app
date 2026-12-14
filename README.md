@@ -50,6 +50,8 @@ What the branch changed to get there:
 - `font_awesome_flutter` 10.4.0 does not compile on this Dart SDK (`IconData` is final, so it cannot be
   extended), so it moved to 11.0.0. `flutter_screenutil` 5.7.0 failed the same way
   (`physicalGeometry` is gone from `FlutterView`) and moved to 5.9.3.
+- `shared_preferences` moved from 2.1.0 to 2.5.x because `shared_preferences_android` 2.1.2 declares no Android
+  namespace, which AGP 9 rejects, so the APK step failed with "Namespace not specified".
 - Android was on the 2022 Gradle setup, which current Flutter refuses to build, so the APK step would have
   failed. Moved to Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20 with the same applicationId and namespace.
 - MIT LICENSE, the CI workflow and a `.gitignore` (the repo had none).
