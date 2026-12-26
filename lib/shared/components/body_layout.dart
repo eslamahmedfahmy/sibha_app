@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -17,7 +19,10 @@ class BodyLayout extends StatefulWidget {
 
 class _BodyLayoutState extends State<BodyLayout> {
   int counter = 0;
-  late int savedCounter;
+
+  /// Every tap used to hit SharedPreferences. A short debounce keeps the count
+  /// durable without a disk write per tap, and dispose flushes the last one.
+  Timer? _saveTimer;
 
   @override
   void initState() {
@@ -43,7 +48,7 @@ class _BodyLayoutState extends State<BodyLayout> {
             children: [
               TextButton(
                 onPressed: () {
-                  restCounter();
+                  resetCounter();
                 },
                 child:  Text(
                   'تصفير العداد',
@@ -76,21 +81,32 @@ class _BodyLayoutState extends State<BodyLayout> {
     setState(() {
       counter++;
     });
-    CacheHelper.putData(key: 'saved', value: counter);
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 400), () {
+      CacheHelper.putData(key: 'saved', value: counter);
+    });
   }
 
-  void restCounter() {
+  void resetCounter() {
+    _saveTimer?.cancel();
     setState(() {
       counter = 0;
     });
     CacheHelper.removeData(key: 'saved');
   }
 
-  void getData() async {
+  Future<void> getData() async {
     await CacheHelper.init();
-    savedCounter = CacheHelper.getData(key: 'saved') ?? 0;
+    final saved = CacheHelper.getData(key: 'saved') ?? 0;
+    if (!mounted) return;
     setState(() {
-      counter = savedCounter;
+      counter = saved;
     });
+  }
+
+  @override
+  void dispose() {
+    _saveTimer?.cancel();
+    super.dispose();
   }
 }
