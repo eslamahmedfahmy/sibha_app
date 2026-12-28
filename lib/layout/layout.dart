@@ -4,7 +4,7 @@ import 'package:sibha_app/shared/components/components.dart';
 
 
 class Layout extends StatelessWidget {
-  const Layout({Key? key}) : super(key: key);
+  const Layout({super.key});
 
   @override
   Widget build(BuildContext context) {
