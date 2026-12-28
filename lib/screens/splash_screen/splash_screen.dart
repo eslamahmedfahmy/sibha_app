@@ -6,7 +6,7 @@ import 'package:sibha_app/shared/components/components.dart';
 
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -15,7 +15,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   Timer? _timer;
 
-  goToLayout() {
+  void goToLayout() {
     // Kept so dispose can cancel it: a pending timer firing after the screen is
     // gone would push a route on a dead context.
     _timer = Timer(const Duration(seconds: 3), () {

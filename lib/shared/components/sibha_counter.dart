@@ -5,8 +5,8 @@ import 'package:sibha_app/shared/constants/constant_colors.dart';
 class SibhaCounter extends StatelessWidget {
   const SibhaCounter({
     required this.counter,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   final int counter;
 

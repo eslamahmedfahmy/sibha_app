@@ -10,8 +10,8 @@ import 'package:sibha_app/shared/network/local/cache_helper.dart';
 
 class BodyLayout extends StatefulWidget {
   const BodyLayout({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<BodyLayout> createState() => _BodyLayoutState();
